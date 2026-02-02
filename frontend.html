@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Email Classifier</title>
+</head>
+<body>
+    <h1>Phishing Email Classifier</h1>
+    <textarea id="email" placeholder="Enter email text here..."></textarea><br>
+    <button onclick="predict()">Classify</button>
+    <p id="result"></p>
+
+    <script>
+        async function predict() {
+            const emailText = document.getElementById('email').value;
+            const response = await fetch('http://127.0.0.1:5000/predict', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email_text: emailText })
+            });
+            const result = await response.json();
+            document.getElementById('result').textContent = "Prediction: " + result.prediction;
+        }
+    </script>
+</body>
+</html>
